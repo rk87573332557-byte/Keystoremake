@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEO-CYBER VIP ULTRA GATE</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #010103;
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff0055;
+            --neon-amber: #ffaa00;
+            --neon-green: #39ff14;
+            --glass-bg: rgba(6, 6, 12, 0.88);
+            --glass-border: rgba(0, 243, 255, 0.25);
+            --text-main: #f1f5f9;
+            --glow-cyan: rgba(0, 243, 255, 0.4);
+            --glow-magenta: rgba(255, 0, 85, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px 10px;
+        }
+
+        .cyber-bg-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            height: -webkit-fill-available;
+            z-index: -2;
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 85, 0.15) 0%, transparent 45%);
+            background-size: cover;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.12) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(0, 243, 255, 0.12) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: gridScroll 30s linear infinite;
+        }
+
+        @keyframes gridScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 30px 60px; }
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 490px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 243, 255, 0.2);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 0 0 15px var(--glow-cyan);
+            display: inline-block;
+        }
+
+        h1 span {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 15px var(--glow-magenta);
+        }
+
+        .sys-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 18px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+            padding-bottom: 8px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .toolbar-btn {
+            background: none;
+            border: none;
+            color: var(--neon-cyan);
+            cursor: pointer;
+            padding: 2px 8px;
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .gate-screen {
+            display: none;
+            animation: slideFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .gate-screen.active { display: block; }
+
+        .screen-subtitle {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 16px;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .screen-subtitle i {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .select-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .select-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 1.2px;
+            position: relative;
+        }
+
+        .select-card::before {
+            content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
+            background: transparent; transition: all 0.2s;
+        }
+
+        .select-card:hover {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 243, 255, 0.05);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.18);
+            transform: translateX(6px);
+        }
+
+        .select-card:hover::before { background: var(--neon-cyan); }
+        .select-card i.arrow { font-size: 0.85rem; color: var(--neon-cyan); transition: transform 0.25s; }
+        .select-card:hover i.arrow { transform: translateX(4px); }
+
+        /* Integrated Verification and Puzzle Box Styles */
+        .verification-engine-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 15px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .verify-input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .v-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .v-input:focus { border-color: var(--neon-cyan); }
+
+        .inline-btn {
+            padding: 0 15px;
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+
+        /* Puzzle Block Architecture */
+        .puzzle-container {
+            background: rgba(255, 0, 85, 0.03);
+            border: 1px solid rgba(255, 0, 85, 0.25);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+            animation: slideFadeIn 0.3s ease;
+        }
+
+        .puzzle-question {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--neon-amber);
+            margin-bottom: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .puzzle-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .puzzle-opt-btn {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 8px;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .puzzle-opt-btn:hover {
+            border-color: var(--neon-magenta);
+            background: rgba(255, 0, 85, 0.1);
+        }
+
+        /* Remainder Default System HUD components */
+        .auto-lock-box {
+            background: rgba(0, 243, 255, 0.02);
+            border: 1px dashed rgba(0, 243, 255, 0.25);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lock-badge {
+            font-family: 'Orbitron', sans-serif;
+            background: rgba(0, 243, 255, 0.12);
+            color: var(--neon-cyan);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid rgba(0, 243, 255, 0.25);
+        }
+
+        .key-display-box {
+            background: radial-gradient(circle at center, #071622 0%, #03080e 100%);
+            border: 2px solid rgba(0, 243, 255, 0.25);
+            border-radius: 18px;
+            padding: 24px 15px;
+            text-align: center;
+            margin-bottom: 15px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .key-display-box.pulse { animation: dynamicGlowPulse 0.4s ease-out; }
+
+        @keyframes dynamicGlowPulse {
+            0% { border-color: var(--neon-cyan); box-shadow: 0 0 25px var(--glow-cyan), inset 0 0 15px var(--glow-cyan); }
+            100% { border-color: rgba(0, 243, 255, 0.25); }
+        }
+
+        #key-output {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.9rem;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 6px;
+            word-break: break-all;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+        }
+
+        .placeholder-text { color: rgba(255, 255, 255, 0.12) !important; font-size: 1.3rem !important; letter-spacing: 3px !important; text-shadow: none !important; }
+
+        .terminal-log {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            background: rgba(0,0,0,0.5);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            height: 40px;
+            color: rgba(0, 243, 255, 0.75);
+            border-left: 2px solid var(--neon-cyan);
+        }
+
+        .attempts-counter { text-align: center; font-size: 0.9rem; margin-bottom: 12px; color: rgba(255, 255, 255, 0.6); font-weight: bold; }
+        .attempts-counter span { font-family: 'Orbitron', sans-serif; color: var(--neon-magenta); }
+
+        .live-details-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 18px;
+            display: none;
+            animation: slideFadeIn 0.3s ease;
+        }
+
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .details-item { font-size: 0.8rem; color: rgba(255, 255, 255, 0.45); font-family: 'Share Tech Mono', monospace; }
+        .details-item span { display: block; color: #fff; font-weight: bold; margin-top: 3px; font-family: 'Orbitron', sans-serif; font-size: 0.85rem; }
+
+        .btn-group { display: grid; grid-template-columns: 1.8fr 1fr; gap: 12px; margin-bottom: 20px; }
+
+        button {
+            background: transparent; border: 1.5px solid var(--neon-cyan); color: var(--neon-cyan);
+            padding: 14px 20px; font-size: 1.05rem; font-weight: 700; border-radius: 12px;
+            cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+
+        button:hover:not(:disabled) { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); transform: translateY(-2px); }
+        button:disabled { opacity: 0.25; border-color: rgba(255, 255, 255, 0.15); color: rgba(255, 255, 255, 0.25); cursor: not-allowed; }
+        button.btn-secondary { border-color: var(--neon-magenta); color: var(--neon-magenta); }
+        button.btn-secondary:hover:not(:disabled) { background: var(--neon-magenta); color: #fff; box-shadow: 0 0 20px var(--neon-magenta); }
+        button.btn-green { border-color: var(--neon-green); color: var(--neon-green); }
+        button.btn-green:hover:not(:disabled) { background: var(--neon-green); color: #000; box-shadow: 0 0 20px var(--neon-green); }
+
+        .dashboard-section { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px; }
+        .search-export-row { display: flex; gap: 10px; margin-bottom: 15px; }
+        .search-wrapper { position: relative; flex: 1; }
+        .search-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: rgba(255, 255, 255, 0.35); }
+        .search-input { width: 100%; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.1); padding: 12px 12px 12px 38px; border-radius: 10px; color: #fff; font-size: 0.95rem; outline: none; }
+        .search-input:focus { border-color: var(--neon-cyan); }
+        .icon-btn { width: 44px; height: 44px; padding: 0; border-radius: 10px; flex-shrink: 0; border-color: rgba(255, 255, 255, 0.15); color: rgba(255, 255, 255, 0.6); }
+        .icon-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+        .history-title { font-size: 1.05rem; margin-bottom: 12px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.7); font-weight: 700; }
+        
+        .history-list { max-height: 150px; overflow-y: auto; padding-right: 5px; }
+        .history-list::-webkit-scrollbar { width: 4px; }
+        .history-list::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 10px; }
+
+        .history-item { background: rgba(255, 255, 255, 0.015); border: 1px solid rgba(255, 255, 255, 0.05); padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .history-key-details div { font-family: 'Share Tech Mono', monospace; font-weight: bold; font-size: 1.05rem; letter-spacing: 1px; }
+        .history-key-details span { font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); display: block; margin-top: 2px; }
+
+        .status-badge { font-size: 0.7rem; padding: 3px 8px; border-radius: 5px; text-transform: uppercase; font-weight: bold; font-family: 'Orbitron', sans-serif; }
+        .status-active { background: rgba(0, 243, 255, 0.1); color: var(--neon-cyan); border: 1px solid rgba(0, 243, 255, 0.25); }
+        .status-expired { background: rgba(255, 0, 85, 0.1); color: var(--neon-magenta); border: 1px solid rgba(255, 0, 85, 0.25); }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 100px);
+            background: rgba(6, 6, 12, 0.95); border: 1px solid var(--neon-cyan);
+            color: #fff; padding: 14px 28px; border-radius: 12px; opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2); font-weight: bold; z-index: 999;
+        }
+        .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 22px 16px; border-radius: 24px; }
+            h1 { font-size: 1.5rem; }
+            #key-output { font-size: 1.5rem; }
+            .btn-group { grid-template-columns: 1fr; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-bg-wrapper"></div>
+    <div class="grid-bg"></div>
+    <div class="scanlines"></div>
+
+    <div class="container">
+        <!-- TOP TOOLBAR STATUS -->
+        <div class="sys-toolbar">
+            <div>NETWORK: SECURELY ONLINE</div>
+            <button class="toolbar-btn" onclick="toggleAudio()" id="audio-toggle-btn">
+                <i class="fa-solid fa-volume-high"></i> AUDIO ON
+            </button>
+        </div>
+
+        <div class="header-section">
+            <h1>CYBER <span>VIP VAULT</span></h1>
+        </div>
+
+        <!-- STAGE 1: CORE DECISION MATRIX -->
+        <div class="gate-screen active" id="screen-game">
+            <div class="screen-subtitle"><i class="fa-solid fa-cube"></i> Phase 1: Entry Vector</div>
+            <div class="select-grid">
+                <div class="select-card" onclick="selectGame('Free Fire')">Free Fire (FF) <i class="fa-solid fa-chevron-right arrow"></i></div>
+                <div class="select-card" onclick="selectGame('Free Fire Max')">Free Fire Max (FFM) <i class="fa-solid fa-chevron-right arrow"></i></div>
+                <div class="select-card" onclick="selectGame('PUBG Mobile')">PUBG Mobile <i class="fa-solid fa-chevron-right arrow"></i></div>
+            </div>
+        </div>
+
+        <!-- STAGE 2: PAYLOAD TYPE SELECTOR -->
+        <div class="gate-screen" id="screen-script">
+            <div class="screen-subtitle"><i class="fa-solid fa-code"></i> Phase 2: Payload Engine</div>
+            <div class="select-grid">
+                <div class="select-card" onclick="selectScript('LUA Standard')">LUA Script Standard <i class="fa-solid fa-chevron-right arrow"></i></div>
+                <div class="select-card" onclick="selectScript('LUA Premium')">LUA Script Premium Bypass <i class="fa-solid fa-chevron-right arrow"></i></div>
+            </div>
+            <button style="margin-top: 10px; width: 100%; padding: 10px; font-size: 0.9rem;" class="btn-secondary" onclick="backToScreen('game')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        </div>
+
+        <!-- STAGE 3: KEY GENERATION PANEL -->
+        <div class="gate-screen" id="screen-generator">
+            <div class="screen-subtitle"><i class="fa-solid fa-microchip"></i> Phase 3: Generator Panel</div>
+            
+            <div class="auto-lock-box">
+                <div>
+                    <div style="font-weight: bold; font-size: 0.95rem; text-transform: uppercase;">License Node</div>
+                    <div id="target-details" style="font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 2px;">Game: -- | Engine: --</div>
+                </div>
+                <div class="lock-badge"><i class="fa-solid fa-circle-check"></i> VIP FREE</div>
+            </div>
+
+            <!-- Animated Key Board Display -->
+            <div class="key-display-box" id="display-container">
+                <div id="key-output" class="placeholder-text">INITIATE INJECTION</div>
+            </div>
+
+            <!-- Diagnostics stream logs -->
+            <div class="terminal-log" id="console-log">> Ready for secure handshake.</div>
+
+            <div class="attempts-counter">DAILY ENTRIES: <span id="attempt-count">0</span> / 3</div>
+
+            <!-- Expiry Time & Metadata Grid -->
+            <div class="live-details-box" id="live-details">
+                <div class="details-grid">
+                    <div class="details-item">Assigned Signature <span id="mock-sig">SHA-256 ...</span></div>
+                    <div class="details-item">Network Node <span style="color: var(--neon-cyan)">VIP_WEST_NODE</span></div>
+                    <div class="details-item">Release Frame <span id="live-date">--/--/----</span></div>
+                    <div class="details-item">Active Expiry Time <span id="live-countdown" style="color:var(--neon-magenta)">24:00:00</span></div>
+                </div>
+            </div>
+
+            <!-- Control buttons -->
+            <div class="btn-group">
+                <button id="gen-btn" onclick="generateKey()"><i class="fa-solid fa-bolt"></i> Inject Key</button>
+                <button id="copy-btn" class="btn-secondary" onclick="copyKey()"><i class="fa-solid fa-copy"></i> Copy</button>
+            </div>
+
+            <!-- VERIFY & IMPORT KEY BLOCK (With dynamic puzzle flow) -->
+            <div class="verification-engine-box">
+                <div style="font-size: 0.85rem; font-weight: bold; color: rgba(255,255,255,0.6); text-transform: uppercase; font-family: 'Share Tech Mono';">Verify & Import Existing Key</div>
+                <div class="verify-input-group">
+                    <input type="text" id="v-key-input" class="v-input" placeholder="Enter key to check/add...">
+                    <button class="inline-btn btn-green" onclick="handleVerificationWorkflow()">Verify</button>
+                </div>
+
+                <!-- Puzzle Vector Trigger Interface -->
+                <div class="puzzle-container" id="puzzle-box">
+                    <div class="puzzle-question"><i class="fa-solid fa-puzzle-piece"></i> SECURITY CHALLENGE: <span id="puzzle-txt">2 + 5 = ?</span></div>
+                    <div class="puzzle-options" id="puzzle-opts-grid">
+                        <!-- Dynamic Puzzle Selection Buttons -->
+                    </div>
+                </div>
+            </div>
+
+            <button style="width: 100%; padding: 10px; font-size: 0.9rem;" class="btn-secondary" onclick="backToScreen('game')"><i class="fa-solid fa-arrow-left"></i> Home</button>
+        </div>
+
+        <!-- DATA STORAGE LOGS (INTEGRAL VAULT HISTORY) -->
+        <div class="dashboard-section">
+            <div class="search-export-row">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-bar" class="search-input" placeholder="Search decrypted keys..." oninput="renderHistory()">
+                </div>
+                <button class="icon-btn" onclick="exportData('txt')" title="Export Key Log TXT"><i class="fa-solid fa-file-invoice"></i></button>
+                <button class="icon-btn" onclick="exportData('csv')" title="Export Database CSV"><i class="fa-solid fa-table"></i></button>
+            </div>
+
+            <div class="history-title">
+                <span><i class="fa-solid fa-clock-rotate-left"></i> Vault History Registry</span>
+                <span style="cursor:pointer; color:var(--neon-magenta);" onclick="clearHistory()"><i class="fa-solid fa-trash-can"></i> Flush</span>
+            </div>
+
+            <div class="history-list" id="history-container">
+                <!-- Storage entries -->
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast-notification">Payload Copied!</div>
+
+    <script>
+        let selectedGameName = "";
+        let selectedScriptName = "";
+        let currentGeneratedKey = "";
+        let generationAttempts = 0;
+        
+        let audioCtx = null;
+        let soundEnabled = true;
+        let activeCountdownInterval = null;
+
+        // Puzzle state trackers
+        let puzzleAnswer = 0;
+        let pendingImportKey = "";
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('audio-toggle-btn');
+            if (soundEnabled) {
+                btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> AUDIO ON';
+                playCyberSound('click');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i> MUTED';
+            }
+        }
+
+        function playCyberSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain); gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(650, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'success') {
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(550, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(1100, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.22);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+                }
+            } catch (e) {}
+        }
+
+        window.onload = function() {
+            renderHistory();
+            setInterval(() => {
+                const query = document.getElementById("search-bar").value;
+                if (!query) renderHistory(); 
+            }, 1000);
+        };
+
+        function selectGame(game) {
+            playCyberSound('click');
+            selectedGameName = game;
+            switchScreen('script');
+        }
+
+        function selectScript(script) {
+            playCyberSound('click');
+            selectedScriptName = script;
+            document.getElementById('target-details').innerText = `Game: ${selectedGameName} | Payload: ${selectedScriptName}`;
+            
+            // Reset fields
+            document.getElementById("v-key-input").value = "";
+            document.getElementById("puzzle-box").style.display = "none";
+            
+            switchScreen('generator');
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.gate-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + screenId).classList.add('active');
+        }
+
+        function backToScreen(screenId) {
+            playCyberSound('click');
+            switchScreen(screenId);
+        }
+
+        function writeToConsole(text) {
+            document.getElementById("console-log").innerText = "> " + text;
+        }
+
+        function initializeCountdown(targetTimestamp) {
+            if (activeCountdownInterval) clearInterval(activeCountdownInterval);
+
+            function updateTime() {
+                const now = Date.now();
+                const diff = targetTimestamp - now;
+
+                if (diff <= 0) {
+                    document.getElementById("live-countdown").innerText = "00:00:00";
+                    document.getElementById("live-countdown").style.color = "var(--neon-magenta)";
+                    clearInterval(activeCountdownInterval);
+                } else {
+                    const hours = Math.floor(diff / (1000 * 60 * 60)).toString().padStart(2, '0');
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+                    document.getElementById("live-countdown").innerText = `${hours}:${minutes}:${seconds}`;
+                    document.getElementById("live-countdown").style.color = "var(--neon-green)";
+                }
+            }
+            updateTime();
+            activeCountdownInterval = setInterval(updateTime, 1000);
+        }
+
+        // Key Generation
+        function generateKey() {
+            if (generationAttempts >= 3) {
+                playCyberSound('error');
+                writeToConsole("ERROR: Buffer capacity overloaded.");
+                showToast("❌ Daily Seed Over!");
+                document.getElementById("gen-btn").disabled = true;
+                return;
+            }
+
+            playCyberSound('click');
+            generationAttempts++;
+            document.getElementById("attempt-count").innerText = generationAttempts;
+            writeToConsole("Establishing handshake pipeline...");
+
+            setTimeout(() => {
+                const pool = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                let keyStr = "";
+                for (let i = 0; i < 10; i++) keyStr += pool.charAt(Math.floor(Math.random() * pool.length));
+
+                currentGeneratedKey = keyStr;
+                const outEl = document.getElementById("key-output");
+                const box = document.getElementById("display-container");
+
+                outEl.classList.remove("placeholder-text");
+                outEl.innerText = keyStr;
+                box.classList.add("pulse");
+                setTimeout(() => box.classList.remove("pulse"), 400);
+
+                const now = Date.now();
+                const expiryTimestamp = now + (24 * 60 * 60 * 1000);
+
+                document.getElementById("live-date").innerText = new Date(now).toLocaleDateString();
+                document.getElementById("mock-sig").innerText = "SGN_" + Math.floor(Math.random()*100000);
+                document.getElementById("live-details").style.display = "block";
+
+                initializeCountdown(expiryTimestamp);
+                writeToConsole(`Success: Token [${keyStr}] committed.`);
+
+                saveKeyToStorage(keyStr, selectedGameName, selectedScriptName, now, expiryTimestamp);
+                showToast("🔑 Key Registered!");
+            }, 300);
+        }
+
+        // VERIFY TO ADD PUZZLE WORKFLOW ENGINE
+        function handleVerificationWorkflow() {
+            const inputVal = document.getElementById("v-key-input").value.trim().toUpperCase();
+            if (!inputVal) {
+                playCyberSound('error');
+                showToast("⚠️ Input blank!");
+                return;
+            }
+
+            let keys = JSON.parse(localStorage.getItem("cyber_keys")) || [];
+            let existingKey = keys.find(k => k.key.toUpperCase() === inputVal);
+
+            if (existingKey) {
+                // Key database me mil gayi (Status check done)
+                playCyberSound('success');
+                const isExpired = Date.now() > existingKey.expires;
+                writeToConsole(`Status checked: Key exists. [Status: ${isExpired ? 'EXPIRED' : 'ACTIVE'}]`);
+                showToast(isExpired ? "❌ Key is Expired!" : "✓ Key is Active!");
+                document.getElementById("puzzle-box").style.display = "none";
+            } else {
+                // Key nahi mili -> Add karne ke liye PUZZLE trigger karo okk
+                playCyberSound('click');
+                writeToConsole("Key unknown. Complete matrix challenge to import.");
+                showToast("🧩 Solve Puzzle to Add!");
+                pendingImportKey = inputVal;
+                triggerPuzzleModule();
+            }
+        }
+
+        function triggerPuzzleModule() {
+            const num1 = Math.floor(Math.random() * 9) + 2;
+            const num2 = Math.floor(Math.random() * 9) + 2;
+            puzzleAnswer = num1 + num2;
+
+            document.getElementById("puzzle-txt").innerText = `${num1} + ${num2} = ?`;
+            
+            // Mix up options
+            let options = [puzzleAnswer, puzzleAnswer + 2, puzzleAnswer - 1, puzzleAnswer + 5];
+            options = options.sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById("puzzle-opts-grid");
+            grid.innerHTML = "";
+            options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "puzzle-opt-btn";
+                btn.innerText = opt;
+                btn.onclick = () => verifyPuzzleAnswer(opt);
+                grid.appendChild(btn);
+            });
+
+            document.getElementById("puzzle-box").style.display = "block";
+        }
+
+        function verifyPuzzleAnswer(selected) {
+            if (selected === puzzleAnswer) {
+                playCyberSound('success');
+                const now = Date.now();
+                const expiryTimestamp = now + (24 * 60 * 60 * 1000); // 24 Hours default dynamic import
+
+                saveKeyToStorage(pendingImportKey, selectedGameName, selectedScriptName, now, expiryTimestamp);
+                writeToConsole(`Puzzle passed. Imported manually: [${pendingImportKey}]`);
+                showToast("📥 Key Added Successfully!");
+                
+                document.getElementById("puzzle-box").style.display = "none";
+                document.getElementById("v-key-input").value = "";
+            } else {
+                playCyberSound('error');
+                writeToConsole("Matrix mismatch. Threat vector blocked.");
+                showToast("❌ Wrong Answer! Try Again.");
+                triggerPuzzleModule(); // Refresh puzzle on failure
+            }
+        }
+
+        function saveKeyToStorage(key, game, engine, created, expires) {
+            let keys = JSON.parse(localStorage.getItem("cyber_keys")) || [];
+            // Remove duplicate entry if exists
+            keys = keys.filter(k => k.key.toUpperCase() !== key.toUpperCase());
+            keys.unshift({ key, game, engine, created, expires });
+            localStorage.setItem("cyber_keys", JSON.stringify(keys));
+            renderHistory();
+        }
+
+        function copyKey() {
+            if (!currentGeneratedKey) {
+                playCyberSound('error');
+                showToast("❌ No Active Code!");
+                return;
+            }
+            playCyberSound('success');
+            navigator.clipboard.writeText(currentGeneratedKey);
+            showToast("💎 Copied to Clipboard!");
+        }
+
+        function renderHistory() {
+            const container = document.getElementById("history-container");
+            const query = document.getElementById("search-bar").value.toLowerCase();
+            let keys = JSON.parse(localStorage.getItem("cyber_keys")) || [];
+            container.innerHTML = "";
+
+            const filtered = keys.filter(item => 
+                item.key.toLowerCase().includes(query) || item.game.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding: 15px; color:rgba(255,255,255,0.15); font-family:'Share Tech Mono'">No records found.</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const timeLeft = item.expires - Date.now();
+                const isExpired = timeLeft <= 0;
+                
+                let countdownStr = "Expired";
+                if (!isExpired) {
+                    const hours = Math.floor(timeLeft / (1000 * 60 * 60)).toString().padStart(2, '0');
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000).toString().padStart(2, '0');
+                    countdownStr = `${hours}:${minutes}:${seconds}`;
+                }
+
+                const div = document.createElement("div");
+                div.className = "history-item";
+                div.innerHTML = `
+                    <div class="history-key-details">
+                        <div style="color: ${isExpired ? 'var(--neon-magenta)' : 'var(--neon-cyan)'}">${item.key}</div>
+                        <span>${item.game} | ${item.engine || 'LUA'}</span>
+                        <span style="color:${isExpired ? 'var(--neon-magenta)' : 'var(--neon-green)'}; font-family:'Share Tech Mono'; font-size:0.7rem; margin-top:2px;">Expires: ${countdownStr}</span>
+                    </div>
+                    <span class="status-badge ${isExpired ? 'status-expired' : 'status-active'}">${isExpired ? 'Expired' : 'Live'}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function clearHistory() {
+            playCyberSound('error');
+            if (confirm("Purge vault system logs?")) {
+                localStorage.removeItem("cyber_keys");
+                currentGeneratedKey = "";
+                generationAttempts = 0;
+                document.getElementById("attempt-count").innerText = "0";
+                document.getElementById("gen-btn").disabled = false;
+                document.getElementById("key-output").innerText = "INITIATE INJECTION";
+                document.getElementById("key-output").classList.add("placeholder-text");
+                document.getElementById("live-details").style.display = "none";
+                document.getElementById("puzzle-box").style.display = "none";
+                writeToConsole("Vault storage database flushed clean.");
+                switchScreen('game');
+                renderHistory();
+                showToast("🗑️ Vault Wiped!");
+            }
+        }
+
+        function exportData(type) {
+            playCyberSound('success');
+            let keys = JSON.parse(localStorage.getItem("cyber_keys")) || [];
+            if (keys.length === 0) return showToast("❌ Database Empty!");
+
+            let outContent = type === 'txt' ? "" : "Key,TargetGame,EngineType,Status\n";
+            keys.forEach(k => {
+                const state = Date.now() > k.expires ? 'EXPIRED' : 'ACTIVE';
+                if (type === 'txt') {
+                    outContent += `Key: ${k.key} | Target: ${k.game} | Engine: ${k.engine} | [${state}]\n`;
+                } else {
+                    outContent += `"${k.key}","${k.game}","${k.engine}","${state}"\n`;
+                }
+            });
+
+            const blob = new Blob([outContent], { type: 'text/plain' });
+            const trigger = document.createElement('a');
+            trigger.download = `Vault_Data.${type}`;
+            trigger.href = window.URL.createObjectURL(blob);
+            trigger.click();
+            showToast("📥 Exported!");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast-notification");
+            toast.innerText = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+    </script>
+</body>
+</html>
